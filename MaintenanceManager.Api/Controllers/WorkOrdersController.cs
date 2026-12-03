@@ -8,7 +8,7 @@ using MaintenanceManager.Core;
 namespace MaintenanceManager.Api.Controllers;
 
 [ApiController]
-[Route("api/[workorders")]
+[Route("api/workorders")]
 public class WorkOrdersController : ControllerBase
 {
     private readonly MaintenanceDbContext _db;

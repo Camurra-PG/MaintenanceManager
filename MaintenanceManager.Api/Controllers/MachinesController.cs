@@ -8,7 +8,7 @@ namespace MaintenanceManager.Api.Controllers;
 
 
 [ApiController]
-[Route("api/[machines]")]
+[Route("api/machines")]
 public class MachinesController : ControllerBase
 {
     private readonly MaintenanceDbContext _db;
