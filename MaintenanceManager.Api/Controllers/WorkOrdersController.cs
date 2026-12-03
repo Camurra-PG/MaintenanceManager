@@ -3,8 +3,6 @@ using MaintenanceManager.Api.Dtos;
 using MaintenanceManager.Core;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MaintenanceManager.Core;
-
 namespace MaintenanceManager.Api.Controllers;
 
 [ApiController]

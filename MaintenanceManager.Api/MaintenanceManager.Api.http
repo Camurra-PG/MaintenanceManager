@@ -1,6 +1,55 @@
-@MaintenanceManager.Api_HostAddress = http://localhost:5244
+@host = http://localhost:5244
 
-GET {{MaintenanceManager.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Alle Anlagen (am Anfang leer)
+GET {{host}}/api/machines
 
-###
+### 2. Neue Anlage anlegen
+POST {{host}}/api/machines
+Content-Type: application/json
+
+{
+  "name": "Vacuum pump 3",
+  "location": "Hall B"
+}
+
+### 3. Neuen Auftrag für Anlage 1 anlegen
+POST {{host}}/api/workorders
+Content-Type: application/json
+
+{
+  "machineId": 1,
+  "title": "Replace seal",
+  "description": "Seal is leaking",
+  "priority": "High"
+}
+
+### 4. Offene Aufträge anzeigen
+GET {{host}}/api/workorders?status=Open
+
+### 5. Auftrag 1 starten
+POST {{host}}/api/workorders/1/start
+
+### 6. Auftrag 1 abschließen
+POST {{host}}/api/workorders/1/complete
+
+### 7. Fehler: erledigten Auftrag nochmal starten (erwartet: 409)
+POST {{host}}/api/workorders/1/start
+
+### 8. Fehler: Anlage ohne Namen (erwartet: 400)
+POST {{host}}/api/machines
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "Hall B"
+}
+
+### 9. Fehler: Auftrag für nicht existierende Anlage (erwartet: 400)
+POST {{host}}/api/workorders
+Content-Type: application/json
+
+{
+  "machineId": 999,
+  "title": "Check pump",
+  "priority": "Low"
+}
