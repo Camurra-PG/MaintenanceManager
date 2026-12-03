@@ -95,7 +95,3 @@ dotnet test
 - xUnit
 - HTML, CSS and JavaScript (no framework)
 - GitHub Actions for continuous integration
-
-## Notes
-
-This project was created as a learning and portfolio project. AI-assisted tools were used during development.
