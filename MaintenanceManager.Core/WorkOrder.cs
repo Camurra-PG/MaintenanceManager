@@ -48,6 +48,7 @@ public class WorkOrder
     {
         if (!AllowedTransitions[Status].Contains(newStatus))
             throw new InvalidStatusTransitionException(Status, newStatus);
+        Status = newStatus;
     }
 
 }
