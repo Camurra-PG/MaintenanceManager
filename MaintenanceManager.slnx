@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MaintenanceManager.Api/MaintenanceManager.Api.csproj" />
+  <Project Path="MaintenanceManager.Core/MaintenanceManager.Core.csproj" />
+  <Project Path="MaintenanceManager.Tests/MaintenanceManager.Tests.csproj" />
+</Solution>
