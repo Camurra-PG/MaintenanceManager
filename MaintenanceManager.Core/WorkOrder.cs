@@ -19,7 +19,7 @@ public class WorkOrder
         [WorkOrderStatus.Cancelled] = []
     };
 
-    public WorkOrder(int machineId, string title, string description, Priority priority, WorkOrderStatus status)
+    public WorkOrder(int machineId, string title, string description, Priority priority)
     {
         if (string.IsNullOrWhiteSpace(title))
             throw new ArgumentException("Title must not be empty", nameof(title));
